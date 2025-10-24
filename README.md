@@ -1,5 +1,5 @@
-# Professional CV - Mugisha Ivan Jalagatha
-## Chess Delegate Candidate
+# Delegate Kamapala central CV - Mugisha Ivan Jalagatha
+## Chess Delegate Kamapala central Region
 
 This is a modern, interactive professional CV with JavaScript functionality for PDF and image export.
 
