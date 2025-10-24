@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mugisha Ivan Jalagatha - Chess Delegate CV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        .chess-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .chess-piece {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.05;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-100px) rotate(180deg); }
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+            flex-wrap: wrap;
+            max-width: 300px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn i {
+            font-size: 16px;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            box-shadow: 0 4px 15px rgba(67, 233, 123, 0.4);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 6px 20px rgba(67, 233, 123, 0.6);
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 1;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            color: white;
+            padding: 50px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .chess-pieces-bg {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 80px;
+            opacity: 0.08;
+            letter-spacing: 15px;
+            animation: chessPieces 10s infinite alternate;
+        }
+
+        @keyframes chessPieces {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-20px); }
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .profile-image-container {
+            position: relative;
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 6px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            animation: fadeInScale 1s ease-out;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: #0f3460;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(67, 233, 123, 0.4);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .profile-info h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .profile-info .title {
+            font-size: 22px;
+            color: #f093fb;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-info .title i {
+            font-size: 24px;
+            animation: rotate 3s infinite linear;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .profile-info .region {
+            font-size: 16px;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Vote Banner */
+        .vote-banner {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px 40px;
+            text-align: center;
+            font-size: 32px;
+            font-weight: 900;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 10px 40px rgba(245, 87, 108, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: voteBannerPulse 3s infinite;
+        }
+
+        .vote-banner::before {
+            content: '★';
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            opacity: 0.3;
+            animation: starRotate 4s infinite linear;
+        }
+
+        .vote-banner::after {
+            content: '★';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            opacity: 0.3;
+            animation: starRotate 4s infinite linear reverse;
+        }
+
+        @keyframes voteBannerPulse {
+            0%, 100% { 
+                box-shadow: 0 10px 40px rgba(245, 87, 108, 0.4);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 15px 50px rgba(245, 87, 108, 0.6);
+                transform: scale(1.01);
+            }
+        }
+
+        @keyframes starRotate {
+            from { transform: translateY(-50%) rotate(0deg); }
+            to { transform: translateY(-50%) rotate(360deg); }
+        }
+
+        .vote-banner span {
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-info {
+            margin-top: 15px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .contact-item i {
+            font-size: 16px;
+            color: #43e97b;
+        }
+        
+        .content {
+            padding: 50px 40px;
+        }
+        
+        .section {
+            margin-bottom: 45px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+        .section:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-title {
+            font-size: 28px;
+            color: #0f3460;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 4px solid transparent;
+            border-image: linear-gradient(90deg, #667eea 0%, #764ba2 50%, transparent 100%);
+            border-image-slice: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+        
+        .section-title i {
+            color: #667eea;
+            font-size: 30px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+            border-left-color: #764ba2;
+        }
+        
+        .card-title {
+            font-size: 19px;
+            font-weight: 600;
+            color: #0f3460;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            color: #667eea;
+            font-size: 22px;
+        }
+        
+        .card-content {
+            color: #495057;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .badge:hover {
+            transform: scale(1.05);
+        }
+        
+        .qualifications-list {
+            list-style: none;
+        }
+        
+        .qualifications-list li {
+            padding: 18px 20px;
+            background: white;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .qualifications-list li:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+            border-left-color: #764ba2;
+        }
+        
+        .qualifications-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: #43e97b;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 15px 40px rgba(15, 52, 96, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        .highlight-box > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .highlight-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #43e97b;
+        }
+        
+        .highlight-box p {
+            line-height: 1.9;
+            opacity: 0.95;
+            font-size: 15px;
+        }
+
+        /* Skills Progress Bars */
+        .skills-container {
+            display: grid;
+            gap: 20px;
+        }
+
+        .skill-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #0f3460;
+        }
+
+        .skill-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            animation: fillBar 2s ease-out;
+        }
+
+        @keyframes fillBar {
+            from { width: 0; }
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px) scale(1.02);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+        
+        @media print {
+            /* Force color printing and preserve all styles */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+
+            body {
+                background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%) !important;
+                padding: 40px 20px !important;
+                margin: 0;
+            }
+            
+            .container {
+                box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5) !important;
+                border-radius: 25px !important;
+                page-break-inside: avoid;
+                max-width: 1000px;
+                margin: 0 auto;
+            }
+
+            /* Hide only action buttons and particles */
+            .action-buttons, 
+            .chess-particles {
+                display: none !important;
+            }
+
+            /* Preserve header styling */
+            .header {
+                background: linear-gradient(135deg, #0f3460 0%, #16213e 100%) !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* Preserve vote banner */
+            .vote-banner {
+                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* Preserve stat cards */
+            .stat-card {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* Preserve all badges */
+            .badge {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* Preserve cards */
+            .card {
+                background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%) !important;
+                border-left: 5px solid #667eea !important;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08) !important;
+                page-break-inside: avoid;
+            }
+
+            /* Preserve highlight box */
+            .highlight-box {
+                background: linear-gradient(135deg, #0f3460 0%, #16213e 100%) !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* Preserve skill bars */
+            .skill-bar {
+                background: #e9ecef !important;
+                -webkit-print-color-adjust: exact !important;
+            }
+
+            .skill-progress {
+                background: linear-gradient(90deg, #667eea 0%, #764ba2 100%) !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* Preserve all colors */
+            .section-title {
+                color: #0f3460 !important;
+                border-image: linear-gradient(90deg, #667eea 0%, #764ba2 50%, transparent 100%) !important;
+                border-image-slice: 1 !important;
+            }
+
+            .section-title i {
+                color: #667eea !important;
+            }
+
+            /* Preserve profile image */
+            .profile-image {
+                border: 6px solid rgba(255, 255, 255, 0.2) !important;
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3) !important;
+            }
+
+            .status-badge {
+                background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%) !important;
+                color: #0f3460 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* Prevent page breaks in important sections */
+            .section,
+            .card,
+            .qualifications-list li,
+            .skill-item {
+                page-break-inside: avoid;
+            }
+
+            /* Ensure sections don't break awkwardly */
+            h2 {
+                page-break-after: avoid;
+            }
+
+            /* Optimize for print resolution */
+            img {
+                max-width: 100%;
+                image-rendering: -webkit-optimize-contrast;
+                image-rendering: crisp-edges;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-info h1 {
+                font-size: 32px;
+            }
+
+            .action-buttons {
+                position: relative;
+                top: 0;
+                right: 0;
+                justify-content: center;
+                margin-bottom: 20px;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .vote-banner {
+                font-size: 22px;
+                padding: 20px 20px;
+                letter-spacing: 1px;
+            }
+
+            .vote-banner::before,
+            .vote-banner::after {
+                font-size: 30px;
+                left: 10px;
+            }
+
+            .vote-banner::after {
+                right: 10px;
+                left: auto;
+            }
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: none;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid white;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .btn.loading .spinner {
+            display: inline-block;
+        }
+
+        .btn.loading .btn-text {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Chess Pieces Background -->
+    <div class="chess-particles" id="chessParticles"></div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button class="btn btn-success" onclick="window.print()">
+            <i class="fas fa-print"></i>
+            <span class="btn-text">Print CV</span>
+        </button>
+    </div>
+
+    <div class="container" id="cv-container">
+        <div class="header">
+            <div class="chess-pieces-bg">♔ ♕ ♖ ♗ ♘ ♙</div>
+            <div class="profile-header">
+                <div class="profile-image-container">
+                    <div class="profile-image">
+                        <img src="images/profile.png" alt="Mugisha Ivan Jalagatha">
+                    </div>
+                    <div class="status-badge">
+                        <i class="fas fa-circle" style="color: #43e97b; font-size: 8px;"></i> Available
+                    </div>
+                </div>
+                <div class="profile-info">
+                    <h1>Mugisha Ivan Jalagatha</h1>
+                    <div class="title">
+                        <i class="fas fa-crown"></i>
+                        Chess Delegate Candidate
+                    </div>
+                    <div class="region">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Kampala Central Region, Uganda
+                    </div>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>jalagatha@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+256 778 529 061</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Vote Banner -->
+        <div class="vote-banner">
+            <span>🗳️ Vote Mugisha Ivan Jalagatha 🗳️</span>
+        </div>
+        
+        <div class="content">
+            <!-- Stats Section -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">
+                        <i class="fas fa-chess"></i> 5+
+                    </div>
+                    <div class="stat-label">Years in Chess</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">
+                        <i class="fas fa-certificate"></i> FIDE
+                    </div>
+                    <div class="stat-label">DI Certified</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">
+                        <i class="fas fa-users"></i> 100+
+                    </div>
+                    <div class="stat-label">Students Coached</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">
+                        <i class="fas fa-gavel"></i> 20+
+                    </div>
+                    <div class="stat-label">Tournaments Officiated/Worked as Arbiter</div>
+                </div>
+            </div>
+
+            <!-- Education Section -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i>
+                    Education & Certifications
+                </h2>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-user-graduate"></i>
+                            Master's Degree in Software Engineering
+                        </div>
+                        <div class="card-content">
+                            <strong>Makerere University</strong><br>
+                            Currently pursuing (2025/2026)<br>
+                            <span class="badge"><i class="fas fa-clock"></i> In Progress</span>
+                            <span class="badge"><i class="fas fa-code"></i> Technology Focus</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-university"></i>
+                            Bachelor of Business Computing
+                        </div>
+                        <div class="card-content">
+                            <strong>Makerere University</strong><br>
+                            Comprehensive business and computing education<br>
+                            <span class="badge"><i class="fas fa-check-circle"></i> Completed</span>
+                            <span class="badge"><i class="fas fa-laptop"></i> Business Computing</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-certificate"></i>
+                            Diploma in Computer Science
+                        </div>
+                        <div class="card-content">
+                            <strong>Makerere University Business School</strong><br>
+                            Foundation in computer science principles<br>
+                            <span class="badge"><i class="fas fa-check-circle"></i> Completed</span>
+                            <span class="badge"><i class="fas fa-database"></i> Computer Science</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-award"></i>
+                            ICDL Certification
+                        </div>
+                        <div class="card-content">
+                            <strong>Primacy Academy / ICDL Africa</strong><br>
+                            International Computer Driving License certification<br>
+                            <span class="badge"><i class="fas fa-globe"></i> International</span>
+                            <span class="badge"><i class="fas fa-desktop"></i> Digital Skills</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chess Qualifications -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-chess-knight"></i>
+                    Chess Qualifications & Roles
+                </h2>
+                <ul class="qualifications-list">
+                    <li>
+                        <strong>Captain - Gambit Chess Club</strong>
+                        <span class="badge"><i class="fas fa-users"></i> Leadership</span>
+                    </li>
+                    <li>
+                        <strong>Chess Coach - KTLC (Kampala Trusted Learning Center)</strong>
+                        <span class="badge"><i class="fas fa-chalkboard-teacher"></i> Coaching</span>
+                    </li>
+                    <li>
+                        <strong>FIDE DI (Development Instructor)</strong>
+                        <span class="badge"><i class="fas fa-certificate"></i> FIDE Certified</span>
+                    </li>
+                    <li>
+                        <strong>DGT Expert</strong>
+                        <span class="badge"><i class="fas fa-microchip"></i> Technology</span>
+                    </li>
+                    <li>
+                        <strong>Chess Organiser</strong>
+                        <span class="badge"><i class="fas fa-calendar-alt"></i> Tournament Management</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Achievements & Accolades -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-trophy"></i>
+                    Achievements & Accolades
+                </h2>
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-medal"></i>
+                        🥇 2018 Champion - Genocide Memorial Chess Tournament (GMCT)
+                    </div>
+                    <div class="card-content">
+                        <strong>Open Section Winner - 1st Place out of 13 players</strong><br>
+                        Won the prestigious Genocide Memorial Chess Tournament 2018 Open Section with an impressive performance. Competed in a 6-round Swiss system tournament, demonstrating consistent excellence and competitive prowess. This significant victory in a national tournament honoring Rwanda's history showcases both chess mastery and respect for regional heritage.
+                        <br><br>
+                        <strong>Tournament Details:</strong>
+                        <ul style="margin-top: 10px; margin-left: 20px; line-height: 1.8;">
+                            <li>📊 <strong>Rating:</strong> 1817 (UGA)</li>
+                            <li>🎯 <strong>Score:</strong> 5.5/6 points</li>
+                            <li>♟️ <strong>Format:</strong> 6 Rounds Swiss System</li>
+                            <li>🏆 <strong>Final Rank:</strong> 1st Place</li>
+                            <li>🌍 <strong>Tournament:</strong> Open Section, Rwanda Chess Federation</li>
+                            <li>📅 <strong>Date:</strong> June 2018</li>
+                        </ul>
+                        <br>
+                        <span class="badge"><i class="fas fa-trophy"></i> 1st Place</span>
+                        <span class="badge"><i class="fas fa-star"></i> 5.5/6 Points</span>
+                        <span class="badge"><i class="fas fa-chess-king"></i> Open Section</span>
+                        <span class="badge"><i class="fas fa-flag"></i> Rwanda</span>
+                        <span class="badge"><i class="fas fa-chart-line"></i> 1817 Rating</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Professional Experience -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-briefcase"></i>
+                    Professional Experience
+                </h2>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-laptop-code"></i>
+                            Software Developer
+                        </div>
+                        <div class="card-content">
+                            <strong>Dmark Company Limited</strong><br>
+                            Developing innovative software solutions and leveraging technology for business transformation
+                            <br><br>
+                            <span class="badge"><i class="fas fa-code"></i> Full Stack</span>
+                            <span class="badge"><i class="fas fa-rocket"></i> Innovation</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-title">
+                            <i class="fas fa-chess-board"></i>
+                            Chess Technology Integration
+                        </div>
+                        <div class="card-content">
+                            DGT Expert specializing in digital chess board systems, live broadcasting, and tournament technology integration
+                            <br><br>
+                            <span class="badge"><i class="fas fa-broadcast-tower"></i> Live Streaming</span>
+                            <span class="badge"><i class="fas fa-tools"></i> DGT Systems</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Core Competencies -->
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-star"></i>
+                    Core Competencies
+                </h2>
+                <div class="skills-container">
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span><i class="fas fa-chalkboard-teacher"></i> Chess Education & Coaching</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 95%"></div>
+                        </div>
+                        <p style="margin-top: 10px; font-size: 14px; color: #666;">FIDE Development Instructor certified, extensive coaching experience at KTLC, youth development focus</p>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span><i class="fas fa-trophy"></i> Tournament Organization</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                        <p style="margin-top: 10px; font-size: 14px; color: #666;">Proven track record in organizing chess events, DGT systems management, tournament logistics</p>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span><i class="fas fa-users-cog"></i> Leadership & Management</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 88%"></div>
+                        </div>
+                        <p style="margin-top: 10px; font-size: 14px; color: #666;">Captain of Gambit Chess Club, team management, strategic planning and club development</p>
+                    </div>
+                    
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span><i class="fas fa-laptop-code"></i> Technology Integration</span>
+                            <span>92%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 92%"></div>
+                        </div>
+                        <p style="margin-top: 10px; font-size: 14px; color: #666;">Software engineering background enabling modernization of chess infrastructure and digital solutions</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vision Statement -->
+            <div class="highlight-box">
+                <h3><i class="fas fa-lightbulb"></i> Vision for Kampala Chess Development</h3>
+                <p>
+                    As a Chess Delegate for Kampala Central Region, I aim to leverage my unique combination of 
+                    chess expertise, coaching experience, and technology background to enhance chess development 
+                    in the region. My focus will be on <strong>grassroots development</strong> through schools and clubs, 
+                    <strong>modernizing tournament infrastructure</strong> with digital solutions, <strong>fostering youth talent</strong>, 
+                    and <strong>strengthening collaboration</strong> between chess organizations in Kampala. With FIDE certification, 
+                    hands-on organizing experience, and technical proficiency, I am committed to advancing the 
+                    quality and reach of chess in our region.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create animated chess pieces in background
+        function createChessParticles() {
+            const container = document.getElementById('chessParticles');
+            const pieces = ['♔', '♕', '♖', '♗', '♘', '♙'];
+            const numberOfPieces = 15;
+
+            for (let i = 0; i < numberOfPieces; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'chess-piece';
+                piece.textContent = pieces[Math.floor(Math.random() * pieces.length)];
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.top = Math.random() * 100 + '%';
+                piece.style.animationDelay = Math.random() * 5 + 's';
+                piece.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(piece);
+            }
+        }
+
+        // Download as PDF
+        async function downloadPDF(event) {
+            const btn = event.currentTarget;
+            btn.classList.add('loading');
+
+            try {
+                // Check if libraries are loaded
+                if (typeof html2canvas === 'undefined') {
+                    throw new Error('html2canvas library not loaded');
+                }
+                if (typeof window.jspdf === 'undefined') {
+                    throw new Error('jsPDF library not loaded');
+                }
+
+                const { jsPDF } = window.jspdf;
+                const element = document.getElementById('cv-container');
+                
+                // Hide buttons and particles temporarily
+                const buttons = document.querySelector('.action-buttons');
+                const particles = document.querySelector('.chess-particles');
+                buttons.style.display = 'none';
+                particles.style.display = 'none';
+                
+                // Wait a bit for display changes to take effect
+                await new Promise(resolve => setTimeout(resolve, 100));
+                
+                const canvas = await html2canvas(element, {
+                    scale: 2,
+                    useCORS: true,
+                    allowTaint: true,
+                    logging: false,
+                    backgroundColor: '#ffffff',
+                    windowWidth: element.scrollWidth,
+                    windowHeight: element.scrollHeight
+                });
+                
+                // Show buttons and particles again
+                buttons.style.display = 'flex';
+                particles.style.display = 'block';
+                
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jsPDF({
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+                
+                const imgWidth = 210; // A4 width in mm
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                
+                // Add multiple pages if needed
+                let heightLeft = imgHeight;
+                let position = 0;
+                
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= 297; // A4 height
+                
+                while (heightLeft > 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= 297;
+                }
+                
+                pdf.save('Mugisha_Ivan_Jalagatha_CV.pdf');
+                
+                btn.classList.remove('loading');
+                showNotification('PDF downloaded successfully!', 'success');
+            } catch (error) {
+                btn.classList.remove('loading');
+                showNotification('Error: ' + error.message, 'error');
+                console.error('PDF generation error:', error);
+                
+                // Show buttons and particles again in case of error
+                document.querySelector('.action-buttons').style.display = 'flex';
+                document.querySelector('.chess-particles').style.display = 'block';
+            }
+        }
+
+        // Download as Image
+        async function downloadImage(event) {
+            const btn = event.currentTarget;
+            btn.classList.add('loading');
+
+            try {
+                // Check if library is loaded
+                if (typeof html2canvas === 'undefined') {
+                    throw new Error('html2canvas library not loaded. Please refresh the page.');
+                }
+
+                const element = document.getElementById('cv-container');
+                
+                // Hide buttons and particles temporarily
+                const buttons = document.querySelector('.action-buttons');
+                const particles = document.querySelector('.chess-particles');
+                buttons.style.display = 'none';
+                particles.style.display = 'none';
+                
+                // Wait a bit for display changes to take effect
+                await new Promise(resolve => setTimeout(resolve, 100));
+                
+                const canvas = await html2canvas(element, {
+                    scale: 3,
+                    useCORS: true,
+                    allowTaint: true,
+                    logging: false,
+                    backgroundColor: '#ffffff',
+                    windowWidth: element.scrollWidth,
+                    windowHeight: element.scrollHeight
+                });
+                
+                // Show buttons and particles again
+                buttons.style.display = 'flex';
+                particles.style.display = 'block';
+                
+                canvas.toBlob(function(blob) {
+                    if (!blob) {
+                        btn.classList.remove('loading');
+                        showNotification('Error creating image blob', 'error');
+                        return;
+                    }
+                    
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'Mugisha_Ivan_Jalagatha_CV.png';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    
+                    btn.classList.remove('loading');
+                    showNotification('Image downloaded successfully!', 'success');
+                }, 'image/png');
+            } catch (error) {
+                btn.classList.remove('loading');
+                showNotification('Error: ' + error.message, 'error');
+                console.error('Image generation error:', error);
+                
+                // Show buttons and particles again in case of error
+                document.querySelector('.action-buttons').style.display = 'flex';
+                document.querySelector('.chess-particles').style.display = 'block';
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)' : 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                z-index: 10000;
+                font-weight: 600;
+                animation: slideInRight 0.3s ease-out;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'fadeOut 0.3s ease-out';
+                setTimeout(() => document.body.removeChild(notification), 300);
+            }, 3000);
+        }
+
+        // Add observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            createChessParticles();
+            
+            // Observe all sections
+            document.querySelectorAll('.section').forEach(section => {
+                observer.observe(section);
+            });
+
+            console.log('%c♔ Professional CV Ready! ♔', 'color: #667eea; font-size: 20px; font-weight: bold;');
+        });
+
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
